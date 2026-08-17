@@ -1,33 +1,30 @@
-# `src/components/` — vazio de propósito
+# `src/components/` — a solução de referência
 
-Esta pasta está vazia porque **os componentes são seu trabalho**. Não há
-arquivo para preencher: você cria cada um.
+> No `main` (o que o aluno recebe) esta pasta está **vazia**. Aqui, na branch
+> `gabarito`, ela tem *uma* solução possível.
 
-## O mínimo exigido (veja `docs/DESAFIOS.md`)
-
-Os **nomes são sugestões** — o que vale é a responsabilidade de cada peça:
-
-| Peça | Responsabilidade | Onde é exigida |
+| Arquivo | Responsabilidade | Estado? |
 |---|---|---|
-| `Cabecalho.tsx` | topo do portal (título, navegação) | Etapa 0 |
-| `AlunoCard.tsx` | mostra **um** aluno, recebido via **props tipadas** | Etapa 0 |
-| `ListaAlunos.tsx` | recebe `Aluno[]` e renderiza com `.map()` + `key` | Etapa 1 |
-| `Filtros.tsx` | os controles de busca (`useState` no pai) | Desafio 2 |
-| `FormAluno.tsx` | formulário **controlado** de cadastro | Desafio 3 |
+| `Cabecalho.tsx` | topo do portal (marca + navegação) | não |
+| `Painel.tsx` | **o cérebro**: estados, os 3 `useEffect`, e as ações | **sim** |
+| `Filtros.tsx` | os 3 controles de busca (controlados pelo Painel) | não |
+| `ListaAlunos.tsx` | recebe `Aluno[]`, faz o `.map()` e trata o vazio | não |
+| `AlunoCard.tsx` | desenha **um** aluno + condicional aprovado/reprovado | não |
+| `FormAluno.tsx` | formulário **controlado** de cadastro | **sim** (os campos) |
 
-Você pode criar mais componentes do que isso (e provavelmente vai: um
-`Badge` de aprovado/reprovado, um `Mensagem` de erro, um `Rodape`...).
+O desenho é o padrão "um dono do estado, muitos apresentadores": só o `Painel`
+e o `FormAluno` têm `useState`. Isso evita dois lugares discordando sobre qual
+é a lista de alunos.
 
-## Três regras que valem para todos
+## Onde cada conceito do módulo aparece
 
-1. **Uma responsabilidade por componente.** Se um arquivo passa de ~80 linhas,
-   provavelmente tem dois componentes ali dentro.
-2. **Props tipadas por `interface`.** Nunca `any`.
-3. **Nenhum componente importa o `mock.ts`.** Dados vêm sempre do `api.ts` —
-   é isso que deixa o projeto pronto para o Módulo III.
-
-## Lembretes de sintaxe
-
-- Nome do componente com **letra maiúscula**; o arquivo idem.
-- `className`, não `class`.
-- Um `export default` por arquivo de componente.
+| Conceito | Arquivo |
+|---|---|
+| Props tipadas por `interface` | todos os componentes |
+| `useState` | `Painel` (lista, filtros, carregando, erro) e `FormAluno` (campos) |
+| `useEffect` com `[]` | `Painel` (disciplinas) |
+| `useEffect` com `[dep]` | `Painel` (`[filtros]` recarrega; `[alunos]` muda o título da aba) |
+| `.map()` com `key` | `ListaAlunos`, e a lista de disciplinas no `Painel` |
+| Renderização condicional | `AlunoCard` (etiqueta), `ListaAlunos` (vazio), `Painel` (carregando/erro) |
+| Formulário controlado | `FormAluno` (`value` + `onChange` + `onSubmit`) |
+| Atualização imutável | `Painel` (`[...atuais, novo]`, `.filter()`) |

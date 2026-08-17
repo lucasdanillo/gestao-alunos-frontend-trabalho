@@ -1,5 +1,9 @@
 # Portal de Gestão Escolar — Frontend (trabalho do Módulo II)
 
+> ⚠️ **Você está na branch `gabarito`** — esta é a **solução de referência**,
+> para o professor. O que o aluno recebe é a branch `main` (o esqueleto).
+> Notas de correção em [docs/NOTAS_GABARITO.md](docs/NOTAS_GABARITO.md).
+
 Frontend do sistema de **gestão escolar**, em **React + TypeScript** (Vite).
 Este repositório é um **template de estudo em forma de esqueleto**: o projeto
 sobe e roda, mas **não existe nenhum componente** — a pasta
