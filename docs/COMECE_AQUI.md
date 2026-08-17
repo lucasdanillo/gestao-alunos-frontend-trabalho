@@ -36,8 +36,9 @@ Não trabalhe no repositório do professor.
 
 ## Etapa 2 — Prepare o ambiente
 
-Você precisa do **Node.js** e do **npm** (Parte 3 do
-[INSTALACAO.md](INSTALACAO.md)). Depois, na pasta do projeto:
+Siga o **[INSTALACAO.md](INSTALACAO.md)** — ele instala tudo (Git, Node.js,
+npm, VS Code) e vai do zero até o projeto rodando. Em resumo, depois de clonar
+o SEU repositório:
 
 ```bash
 npm install     # baixa as dependências (uma vez só, demora um pouco)

@@ -84,7 +84,7 @@ estar limpo, e os **checklists** de cada etapa do `DESAFIOS.md` têm que fechar.
     ├── COMECE_AQUI.md      # roteiro do aluno (leia primeiro)
     ├── CONTRATO_API.md     # o formato dos dados — sua especificação
     ├── DESAFIOS.md         # enunciado + critérios + rubrica
-    └── INSTALACAO.md       # Node.js, npm e VS Code
+    └── INSTALACAO.md       # tutorial de instalação, do zero ao app rodando
 ```
 
 **A arquitetura em uma frase:** os componentes chamam o `api.ts`; **só** o
@@ -92,7 +92,7 @@ estar limpo, e os **checklists** de cada etapa do `DESAFIOS.md` têm que fechar.
 
 ## Início rápido
 
-Com o **Node.js** instalado (Parte 3 do
+Com o **Node.js 20.19+** instalado (veja o
 [INSTALACAO.md](docs/INSTALACAO.md)):
 
 ```bash
